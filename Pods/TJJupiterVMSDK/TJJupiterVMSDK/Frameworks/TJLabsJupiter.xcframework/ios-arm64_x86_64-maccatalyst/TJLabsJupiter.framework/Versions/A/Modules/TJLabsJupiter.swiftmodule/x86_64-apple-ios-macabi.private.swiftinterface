@@ -249,6 +249,7 @@ public struct JupiterResult : Swift.Codable {
   public var jupiter_pos: TJLabsJupiter.Position
   public var navi_pos: TJLabsJupiter.Position?
   public var remaining_distance: Swift.Int?
+  public var route_display_remaining_distance: Swift.Int?
   public var llh: TJLabsJupiter.LLH?
   public var velocity: Swift.Float
   public var is_vehicle: Swift.Bool
@@ -707,9 +708,11 @@ public protocol NavigationManagerDelegate : AnyObject {
   func isUserGuidanceOut()
   func isNavigationRouteChanged(_ routes: [(Swift.String, Swift.String, Swift.Float, Swift.Float)])
   func isNavigationRouteFailed(_ reason: TJLabsJupiter.NavigationRouteFailureReason)
+  func isNavigationRerouteFailed(_ reason: TJLabsJupiter.NavigationRouteFailureReason)
   func isWaypointChanged(_ waypoints: [[Swift.Double]])
 }
 extension TJLabsJupiter.NavigationManagerDelegate {
+  public func isNavigationRerouteFailed(_ reason: TJLabsJupiter.NavigationRouteFailureReason)
   public func onBuildingLevelChangeStateChanged(state: TJLabsJupiter.BuildingLevelChangeState, fromBuilding: Swift.String, fromLevel: Swift.String, toBuilding: Swift.String, toLevel: Swift.String, index: Swift.Int)
 }
 public class NavigationManager : TJLabsJupiter.JupiterManagerDelegate {
@@ -737,12 +740,11 @@ public class NavigationManager : TJLabsJupiter.JupiterManagerDelegate {
   weak public var delegate: (any TJLabsJupiter.NavigationManagerDelegate)?
   public static let DEFAULT_PEDESTRIAN_ROUTE_MATCHING_RADIUS: Swift.Float
   public static let DEFAULT_VEHICLE_ROUTE_FOLLOWING_DISTANCE: Swift.Float
+  public static let DEFAULT_VEHICLE_TRACKING_GUIDANCE_OUT_DISTANCE: Swift.Float
+  public static let DEFAULT_VEHICLE_TRACKING_GUIDANCE_OUT_MAX_DISTANCE: Swift.Float
   public static let DEFAULT_VEHICLE_SEARCH_GUIDANCE_OUT_DISTANCE: Swift.Float
   public static let DEFAULT_VEHICLE_SEARCH_GUIDANCE_OUT_COUNT: Swift.Int
   public static let DEFAULT_BADCASE_LSE_CANDIDATE_MAX_DISTANCE: Swift.Float
-  public static let DEFAULT_LSE_LINK_GROUP_CORRECTION_COUNT: Swift.Int
-  public static let DEFAULT_LSE_LINK_GROUP_CORRECTION_MAX_LATERAL_DISTANCE: Swift.Float
-  public static let DEFAULT_LSE_LINK_GROUP_CORRECTION_PEAK_SKIP_SECONDS: Swift.Float
   #if compiler(>=5.3) && $NonescapableTypes
   convenience public init(id: Swift.String, cloud: Swift.String = JupiterCloud.GCP.rawValue, region: Swift.String = JupiterRegion.KOREA.rawValue, sectorId: Swift.Int, debugOption: Swift.Bool = false, uploadOption: Swift.Bool = false, dev: Swift.Bool = false, onPremiseBaseURL: Swift.String? = nil)
   #endif
@@ -773,10 +775,16 @@ public class NavigationManager : TJLabsJupiter.JupiterManagerDelegate {
   public func requestRouting(start: TJLabsJupiter.RoutingStart, end: TJLabsJupiter.Point, waypoints: [TJLabsJupiter.Point] = [], is_vehicle: Swift.Bool, completion: @escaping (TJLabsJupiter.RoutingResult?, [TJLabsJupiter.NavigationLevelRoute], TJLabsJupiter.NavigationRouteFailureReason?) -> Swift.Void)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
+  public func getRouteDisplayTotalDistance() -> Swift.Int?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   public func getRoutingInfo() -> (requestId: Swift.String, totalDistance: Swift.Int, routes: [TJLabsJupiter.NavigationLevelRoute], reason: TJLabsJupiter.NavigationRouteFailureReason?)
   #endif
   public func getLevelRoutes() -> [TJLabsJupiter.NavigationLevelRoute]
   public func setReplayMode(flag: Swift.Bool, rfdFileName: Swift.String, uvdFileName: Swift.String, eventFileName: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func setReplayMode(flag: Swift.Bool, rfdFileName: Swift.String, uvdFileName: Swift.String, eventFileName: Swift.String, sensorFileName: Swift.String?)
+  #endif
   public func setReplayModeLegacy(flag: Swift.Bool, bleFileName: Swift.String, sensorFileName: Swift.String)
   @discardableResult
   public func setMobileResultReplayMode(flag: Swift.Bool, fileName: Swift.String) -> Swift.Bool
@@ -785,13 +793,20 @@ public class NavigationManager : TJLabsJupiter.JupiterManagerDelegate {
   public func setPedestrianPathMatching(enabled: Swift.Bool)
   public func setPedestrianRouteMatching(enabled: Swift.Bool, radius: Swift.Float = DEFAULT_PEDESTRIAN_ROUTE_MATCHING_RADIUS)
   public func setVehicleRouteFollowingDistance(_ distance: Swift.Float)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func setRerouteFailureSimulation(_ reason: TJLabsJupiter.NavigationRouteFailureReason?)
+  #endif
+  public func setVehicleTrackingGuidanceOutDistance(_ distance: Swift.Float)
+  public func setVehicleTrackingGuidanceOutMaxDistance(_ distance: Swift.Float)
   public func setVehicleSearchGuidanceOutDistance(_ distance: Swift.Float)
   public func setVehicleSearchGuidanceOutCount(_ count: Swift.Int)
   public func cancelNavigation()
   public func setLSEAppName(name: Swift.String)
   public func setLSEUseRfdWindow(enabled: Swift.Bool)
+  public func setVehicleSpeedFusion(enabled: Swift.Bool)
+  public func setLseShapeGate(enabled: Swift.Bool)
+  public func setVehicleSpeedModel(_ model: TJLabsCommon.VehicleSpeedModel)
   public func setBadCaseLseCandidateMaxDistance(_ distance: Swift.Float)
-  public func setLseLinkGroupCorrection(enabled: Swift.Bool, requiredCount: Swift.Int = NavigationManager.DEFAULT_LSE_LINK_GROUP_CORRECTION_COUNT, maxLateralDistance: Swift.Float = NavigationManager.DEFAULT_LSE_LINK_GROUP_CORRECTION_MAX_LATERAL_DISTANCE, peakSkipSeconds: Swift.Float = NavigationManager.DEFAULT_LSE_LINK_GROUP_CORRECTION_PEAK_SKIP_SECONDS)
   #if compiler(>=5.3) && $NonescapableTypes
   public func getMatchedLevelId(key: Swift.String) -> Swift.Int?
   #endif
@@ -815,6 +830,9 @@ public class NavigationManager : TJLabsJupiter.JupiterManagerDelegate {
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   public func getLevelName(levelId: Swift.Int) -> Swift.String?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func getCalcBuildingLevel() -> (building: Swift.String, level: Swift.String)?
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   public func getLevelId(sectorId: Swift.Int, buildingName: Swift.String, levelName: Swift.String) -> Swift.Int?

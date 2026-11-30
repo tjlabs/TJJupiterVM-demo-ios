@@ -2211,6 +2211,49 @@
           },
           {
             "kind": "Function",
+            "name": "getSensorFilesInExports",
+            "printedName": "getSensorFilesInExports()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[(name: Swift.String, path: Swift.String)]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(name: Swift.String, path: Swift.String)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon18JupiterFileManagerC23getSensorFilesInExportsSaySS4name_SS4pathtGyF",
+            "mangledName": "$s12TJLabsCommon18JupiterFileManagerC23getSensorFilesInExportsSaySS4name_SS4pathtGyF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "deleteReplayFile",
             "printedName": "deleteReplayFile(at:)",
             "children": [
@@ -2499,6 +2542,111 @@
             "declKind": "Func",
             "usr": "s:12TJLabsCommon18JupiterFileManagerC18loadFilesForReplay03rfdD003uvdD005eventD0Si0J10TimeOffset_SayAA13ReceivedForceVG0J4ListSi0kmN0SayAA0I12UserVelocityVG0kQ0SayAA0C5EventVG10stopEventsSi012serviceStartM0tSS_S2StF",
             "mangledName": "$s12TJLabsCommon18JupiterFileManagerC18loadFilesForReplay03rfdD003uvdD005eventD0Si0J10TimeOffset_SayAA13ReceivedForceVG0J4ListSi0kmN0SayAA0I12UserVelocityVG0kQ0SayAA0C5EventVG10stopEventsSi012serviceStartM0tSS_S2StF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "loadVehicleSpeedModel",
+            "printedName": "loadVehicleSpeedModel(eventFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "TJLabsCommon.VehicleSpeedModel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VehicleSpeedModel",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel",
+                    "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon18JupiterFileManagerC21loadVehicleSpeedModel05eventD0AA0ghI0OSgSS_tF",
+            "mangledName": "$s12TJLabsCommon18JupiterFileManagerC21loadVehicleSpeedModel05eventD0AA0ghI0OSgSS_tF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "loadSensorForReplay",
+            "printedName": "loadSensorForReplay(sensorFile:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[TJLabsCommon.SensorData]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SensorData",
+                    "printedName": "TJLabsCommon.SensorData",
+                    "usr": "s:12TJLabsCommon10SensorDataV"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon18JupiterFileManagerC19loadSensorForReplay06sensorD0SayAA0G4DataVGSS_tF",
+            "mangledName": "$s12TJLabsCommon18JupiterFileManagerC19loadSensorForReplay06sensorD0SayAA0G4DataVGSS_tF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "writeSensor",
+            "printedName": "writeSensor(sensorData:mobileTime:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SensorData",
+                "printedName": "TJLabsCommon.SensorData",
+                "usr": "s:12TJLabsCommon10SensorDataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon18JupiterFileManagerC11writeSensor10sensorData10mobileTimeyAA0gI0V_SitF",
+            "mangledName": "$s12TJLabsCommon18JupiterFileManagerC11writeSensor10sensorData10mobileTimeyAA0gI0V_SitF",
             "moduleName": "TJLabsCommon",
             "declAttributes": [
               "AccessControl",
@@ -7007,6 +7155,60 @@
           },
           {
             "kind": "Function",
+            "name": "setVehicleSpeedModel",
+            "printedName": "setVehicleSpeedModel(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "VehicleSpeedModel",
+                "printedName": "TJLabsCommon.VehicleSpeedModel",
+                "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon12UVDGeneratorC20setVehicleSpeedModelyyAA0efG0OF",
+            "mangledName": "$s12TJLabsCommon12UVDGeneratorC20setVehicleSpeedModelyyAA0efG0OF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setVehicleSpeedFusion",
+            "printedName": "setVehicleSpeedFusion(enabled:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon12UVDGeneratorC21setVehicleSpeedFusion7enabledySb_tF",
+            "mangledName": "$s12TJLabsCommon12UVDGeneratorC21setVehicleSpeedFusion7enabledySb_tF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "checkIsAvailableUvd",
             "printedName": "checkIsAvailableUvd()",
             "children": [
@@ -7097,6 +7299,68 @@
             "moduleName": "TJLabsCommon",
             "declAttributes": [
               "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setReplaySensor",
+            "printedName": "setReplaySensor(sensorTimeOffset:samples:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[TJLabsCommon.SensorData]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SensorData",
+                    "printedName": "TJLabsCommon.SensorData",
+                    "usr": "s:12TJLabsCommon10SensorDataV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon12UVDGeneratorC15setReplaySensor16sensorTimeOffset7samplesySi_SayAA0F4DataVGtF",
+            "mangledName": "$s12TJLabsCommon12UVDGeneratorC15setReplaySensor16sensorTimeOffset7samplesySi_SayAA0F4DataVGtF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "generateReplaySensorUvd",
+            "printedName": "generateReplaySensorUvd()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon12UVDGeneratorC23generateReplaySensorUvdyyF",
+            "mangledName": "$s12TJLabsCommon12UVDGeneratorC23generateReplaySensorUvdyyF",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -10535,6 +10799,580 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "VehicleSpeedModel",
+        "printedName": "VehicleSpeedModel",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "legacy",
+            "printedName": "legacy",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(TJLabsCommon.VehicleSpeedModel.Type) -> TJLabsCommon.VehicleSpeedModel",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VehicleSpeedModel",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel",
+                    "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "VehicleSpeedModel",
+                        "printedName": "TJLabsCommon.VehicleSpeedModel",
+                        "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO6legacyyA2CmF",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO6legacyyA2CmF",
+            "moduleName": "TJLabsCommon"
+          },
+          {
+            "kind": "Var",
+            "name": "uvdLSE",
+            "printedName": "uvdLSE",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(TJLabsCommon.VehicleSpeedModel.Type) -> TJLabsCommon.VehicleSpeedModel",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VehicleSpeedModel",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel",
+                    "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "VehicleSpeedModel",
+                        "printedName": "TJLabsCommon.VehicleSpeedModel",
+                        "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO6uvdLSEyA2CmF",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO6uvdLSEyA2CmF",
+            "moduleName": "TJLabsCommon"
+          },
+          {
+            "kind": "Var",
+            "name": "sensorLSE",
+            "printedName": "sensorLSE",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(TJLabsCommon.VehicleSpeedModel.Type) -> TJLabsCommon.VehicleSpeedModel",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VehicleSpeedModel",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel",
+                    "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "VehicleSpeedModel",
+                        "printedName": "TJLabsCommon.VehicleSpeedModel",
+                        "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO9sensorLSEyA2CmF",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO9sensorLSEyA2CmF",
+            "moduleName": "TJLabsCommon"
+          },
+          {
+            "kind": "Var",
+            "name": "sensor",
+            "printedName": "sensor",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(TJLabsCommon.VehicleSpeedModel.Type) -> TJLabsCommon.VehicleSpeedModel",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VehicleSpeedModel",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel",
+                    "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "VehicleSpeedModel",
+                        "printedName": "TJLabsCommon.VehicleSpeedModel",
+                        "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO6sensoryA2CmF",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO6sensoryA2CmF",
+            "moduleName": "TJLabsCommon"
+          },
+          {
+            "kind": "Var",
+            "name": "usesSensorBaseSpeed",
+            "printedName": "usesSensorBaseSpeed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO014usesSensorBaseD0Sbvp",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO014usesSensorBaseD0Sbvp",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:12TJLabsCommon17VehicleSpeedModelO014usesSensorBaseD0Sbvg",
+                "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO014usesSensorBaseD0Sbvg",
+                "moduleName": "TJLabsCommon",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "usesLSEFusion",
+            "printedName": "usesLSEFusion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO13usesLSEFusionSbvp",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO13usesLSEFusionSbvp",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:12TJLabsCommon17VehicleSpeedModelO13usesLSEFusionSbvg",
+                "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO13usesLSEFusionSbvg",
+                "moduleName": "TJLabsCommon",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "eventInfo",
+            "printedName": "eventInfo",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO9eventInfoSSvp",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO9eventInfoSSvp",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:12TJLabsCommon17VehicleSpeedModelO9eventInfoSSvg",
+                "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO9eventInfoSSvg",
+                "moduleName": "TJLabsCommon",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(eventInfo:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "TJLabsCommon.VehicleSpeedModel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VehicleSpeedModel",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel",
+                    "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO9eventInfoACSgSS_tcfc",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO9eventInfoACSgSS_tcfc",
+            "moduleName": "TJLabsCommon",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "eventCode",
+            "printedName": "eventCode",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO9eventCodeSivpZ",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO9eventCodeSivpZ",
+            "moduleName": "TJLabsCommon",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:12TJLabsCommon17VehicleSpeedModelO9eventCodeSivgZ",
+                "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO9eventCodeSivgZ",
+                "moduleName": "TJLabsCommon",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "TJLabsCommon.VehicleSpeedModel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "VehicleSpeedModel",
+                    "printedName": "TJLabsCommon.VehicleSpeedModel",
+                    "usr": "s:12TJLabsCommon17VehicleSpeedModelO"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO8rawValueACSgSi_tcfc",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO8rawValueACSgSi_tcfc",
+            "moduleName": "TJLabsCommon",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:12TJLabsCommon17VehicleSpeedModelO8rawValueSivp",
+            "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO8rawValueSivp",
+            "moduleName": "TJLabsCommon",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:12TJLabsCommon17VehicleSpeedModelO8rawValueSivg",
+                "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO8rawValueSivg",
+                "moduleName": "TJLabsCommon",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:12TJLabsCommon17VehicleSpeedModelO",
+        "mangledName": "$s12TJLabsCommon17VehicleSpeedModelO",
+        "moduleName": "TJLabsCommon",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "VehicleSpeedFusion",
+        "printedName": "VehicleSpeedFusion",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "fusedSpeedMps",
+            "printedName": "fusedSpeedMps(uvdMps:lseMps:baseIsSensor:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:12TJLabsCommon18VehicleSpeedFusionO05fusedD3Mps03uvdG003lseG012baseIsSensorS2d_SdSgSbtFZ",
+            "mangledName": "$s12TJLabsCommon18VehicleSpeedFusionO05fusedD3Mps03uvdG003lseG012baseIsSensorS2d_SdSgSbtFZ",
+            "moduleName": "TJLabsCommon",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:12TJLabsCommon18VehicleSpeedFusionO",
+        "mangledName": "$s12TJLabsCommon18VehicleSpeedFusionO",
+        "moduleName": "TJLabsCommon",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "CommonConstants",
         "printedName": "CommonConstants",
         "children": [
@@ -13375,15 +14213,22 @@
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/Simulation\/JupiterFileManager.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1459,
+      "length": 2,
+      "value": "80"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/Simulation\/JupiterFileManager.swift",
       "kind": "StringLiteral",
-      "offset": 1507,
+      "offset": 1663,
       "length": 9,
       "value": "\"UNKNOWN\""
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/Simulation\/JupiterFileManager.swift",
       "kind": "StringLiteral",
-      "offset": 1550,
+      "offset": 1706,
       "length": 9,
       "value": "\"UNKNOWN\""
     },
@@ -15048,190 +15893,239 @@
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "IntegerLiteral",
-      "offset": 471,
-      "length": 1,
-      "value": "0"
+      "kind": "Array",
+      "offset": 1290,
+      "length": 30,
+      "value": "[11.365, 1.074, 1.666, -6.098]"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "IntegerLiteral",
-      "offset": 844,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 882,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 916,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 947,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 982,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 1015,
-      "length": 3,
-      "value": "1.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 1130,
-      "length": 3,
-      "value": "1.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 1159,
-      "length": 3,
-      "value": "1.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 1186,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 1209,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 1236,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "FloatLiteral",
-      "offset": 1259,
-      "length": 3,
-      "value": "0.0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1288,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1325,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1362,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
-      "kind": "BooleanLiteral",
       "offset": 1402,
+      "length": 2,
+      "value": "25"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 1455,
+      "length": 3,
+      "value": "0.1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1501,
+      "length": 2,
+      "value": "20"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1547,
+      "length": 2,
+      "value": "10"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 1663,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 1695,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1771,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2144,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2182,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2216,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2247,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2282,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2315,
+      "length": 3,
+      "value": "1.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2430,
+      "length": 3,
+      "value": "1.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2459,
+      "length": 3,
+      "value": "1.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2486,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2509,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2536,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "FloatLiteral",
+      "offset": 2559,
+      "length": 3,
+      "value": "0.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2588,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2625,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2662,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2702,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "BooleanLiteral",
-      "offset": 1454,
+      "offset": 2754,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "BooleanLiteral",
-      "offset": 1506,
+      "offset": 2806,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "BooleanLiteral",
-      "offset": 1546,
+      "offset": 2846,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "FloatLiteral",
-      "offset": 1594,
+      "offset": 2894,
       "length": 4,
       "value": "0.12"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "FloatLiteral",
-      "offset": 1637,
+      "offset": 2937,
       "length": 4,
       "value": "0.03"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "FloatLiteral",
-      "offset": 1683,
+      "offset": 2983,
       "length": 5,
       "value": "0.005"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "FloatLiteral",
-      "offset": 1731,
+      "offset": 3031,
       "length": 5,
       "value": "0.001"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "FloatLiteral",
-      "offset": 1768,
+      "offset": 3068,
       "length": 4,
       "value": "0.20"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "FloatLiteral",
-      "offset": 1805,
+      "offset": 3105,
       "length": 4,
       "value": "0.05"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/DR\/TJLabsDRDistanceEstimator.swift",
       "kind": "IntegerLiteral",
-      "offset": 1955,
+      "offset": 3255,
       "length": 2,
       "value": "40"
     },
@@ -15770,30 +16664,37 @@
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDGenerator.swift",
       "kind": "IntegerLiteral",
-      "offset": 3890,
+      "offset": 4367,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDGenerator.swift",
       "kind": "FloatLiteral",
-      "offset": 4283,
+      "offset": 4760,
       "length": 3,
       "value": "0.6"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDGenerator.swift",
       "kind": "FloatLiteral",
-      "offset": 4315,
+      "offset": 4792,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDGenerator.swift",
       "kind": "FloatLiteral",
-      "offset": 4347,
+      "offset": 4824,
       "length": 3,
       "value": "0.7"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDGenerator.swift",
+      "kind": "IntegerLiteral",
+      "offset": 13298,
+      "length": 1,
+      "value": "5"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
@@ -16060,6 +16961,223 @@
       "offset": 3905,
       "length": 1,
       "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5725,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5745,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5768,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5788,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7006,
+      "length": 1,
+      "value": "9"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "Array",
+      "offset": 7489,
+      "length": 28,
+      "value": "[1.248, 0.078, 0.565, 0.191]"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "Array",
+      "offset": 7559,
+      "length": 22,
+      "value": "[0.839, 0.590, -0.769]"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7624,
+      "length": 2,
+      "value": "17"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "FloatLiteral",
+      "offset": 7629,
+      "length": 3,
+      "value": "3.6"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7674,
+      "length": 2,
+      "value": "18"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "FloatLiteral",
+      "offset": 7679,
+      "length": 3,
+      "value": "3.6"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "Array",
+      "offset": 8328,
+      "length": 25,
+      "value": "[-5.8068, 2.1667, 0.4371]"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "Array",
+      "offset": 8398,
+      "length": 17,
+      "value": "[-0.5880, 1.0019]"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 8460,
+      "length": 2,
+      "value": "25"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "FloatLiteral",
+      "offset": 8465,
+      "length": 3,
+      "value": "3.6"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "Array",
+      "offset": 9309,
+      "length": 88,
+      "value": "[1.7371, 2.3909, 2.8217, 3.1143, 3.3437, 3.6097, 3.8730, 4.1232, 4.4046, 4.7878, 5.4803]"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "Array",
+      "offset": 9443,
+      "length": 88,
+      "value": "[1.6719, 2.2749, 2.7328, 2.8718, 3.2795, 3.4097, 3.8293, 3.9865, 4.4667, 5.0315, 6.1918]"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "FloatLiteral",
+      "offset": 9579,
+      "length": 3,
+      "value": "1.0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "FloatLiteral",
+      "offset": 9585,
+      "length": 3,
+      "value": "3.6"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 9895,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 9907,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 9919,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 9959,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 9982,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10006,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10047,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10084,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10120,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10142,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10169,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/UVD\/UVDModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 10194,
+      "length": 1,
+      "value": "1"
     },
     {
       "filePath": "\/Users\/leo\/SwiftProjects\/Frameworks\/TJLabsCommon-sdk-ios\/TJLabsCommon\/CommonConstants.swift",

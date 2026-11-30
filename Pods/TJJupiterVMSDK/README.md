@@ -1,5 +1,5 @@
 # TJJupiterVMSDK
-### Version 1.0.25
+### Version 1.0.26
 
 [![Version](https://img.shields.io/cocoapods/v/TJJupiterVMSDK.svg?style=flat)](https://cocoapods.org/pods/TJJupiterVMSDK)
 [![License](https://img.shields.io/cocoapods/l/TJJupiterVMSDK.svg?style=flat)](https://cocoapods.org/pods/TJJupiterVMSDK)
@@ -7,7 +7,7 @@
 
 TJJupiterVMSDK is an iOS SDK that provides a Jupiter-based indoor positioning engine together with a VM (WebView) UI.
 
-It provides real-time indoor positioning results, VM screen initialization, ward entry events, parking location selection, and vacant parking space status updates.
+It provides real-time indoor positioning results, VM screen initialization, ward entry events, parking location selection and focus, My Location button events, and vacant parking space status updates.
 
 ---
 
@@ -15,7 +15,8 @@ It provides real-time indoor positioning results, VM screen initialization, ward
 
 - 📍 Jupiter-based indoor positioning result delivery
 - 🖥️ VM (WebView) screen integration
-- 🅿️ Parking location save / select / status display
+- 🅿️ Parking location save / select / focus / status display
+- 🎯 My Location button tap event
 - 💡 Ward entry event detection
 - 🔄 Real-time positioning result stream
 
@@ -186,8 +187,9 @@ vmView.startService(sectorId: 21)
 ### 9. Mocking Mode
 
 - Jupiter positions with TJLABS BLE beacons, so no indoor result is produced outside the service area. Mocking mode replays predefined results instead.
-- Specify the sector whose simulation data is used. It must be a sector loaded at initialization.
-- Set it **before** `configureFrame` / `startService`. If a sector is already fixed by `configureFrame` / `startService` and differs from `sectorId`, `success` is false.
+- Call it after `initialize`. Specify the sector whose simulation data is used; it must be a sector loaded at initialization.
+- Set it before `configureFrame` / `startService`. If a sector is already fixed by `configureFrame` / `startService` and differs from `sectorId`, `success` is false.
+- `success` is also false when called before `initialize`, when the sector is not loaded, or when Jupiter fails to set up the mock data.
 - While mocking mode is on, `configureFrame` and `startService` must be called with the mock sector's `sectorId`; another sector fails with `INVALID_SECTOR`.
 - `.NONE` turns mocking mode off; `sectorId` is ignored.
 
@@ -214,9 +216,12 @@ extension ViewController: TJJupiterVMDelegate {
 
     func didWebViewRemoved() {}
 
-    func isEnteringWardDeteced(info: EnteringInfo) {}
+    func isEnteringWardDetected(info: EnteringInfo) {}
 
     func isParkingLocationTapped(levelId: String, parkingLocationId: String) {}
+
+    // Called when the user taps the My Location button on the map
+    func isMyLocationTapped() {}
 }
 ```
 
@@ -224,27 +229,54 @@ extension ViewController: TJJupiterVMDelegate {
 
 ## 🚗 Parking Location
 
-- Keys are your level identifiers (level_matches, e.g. `"B2"`), and values are your parking location IDs (matching IDs).
+- Keys are your level identifiers (level_matches, e.g. `"B2"`), and parking location IDs are your matching IDs.
 - Levels or IDs that do not match the sector in use are ignored.
 
+### ParkingLocationInfo
+
+```swift
+public struct ParkingLocationInfo: Codable, Equatable {
+    public let id: String     // parking location ID (matching ID)
+    public let name: String   // vehicle number, e.g. "07도3687"
+}
+```
+
 ### Set Saved Parking Locations
+
+- Use before `configureFrame` for the initial setup.
 
 ```swift
 vmView.setSavedParkingLocations(
     parkingLocations: [
-        "B2": ["PARKING-A-101", "PARKING-A-102"]
+        "B2": [
+            ParkingLocationInfo(id: "PARKING-A-101", name: "07도3687"),
+            ParkingLocationInfo(id: "PARKING-A-102", name: "123나4567")
+        ]
     ]
 )
 ```
 
 ### Update Saved Parking Locations
 
+- Use after `configureFrame` to update the map.
+
 ```swift
 vmView.updateSavedParkingLocations(
     parkingLocations: [
-        "B2": ["PARKING-A-103"]
+        "B2": [
+            ParkingLocationInfo(id: "PARKING-A-103", name: "07도3687")
+        ]
     ]
 )
+```
+
+### Focus Parking Location
+
+- Centers and zooms the map on a parking location.
+- Call it after the map is ready (`onWebViewSuccess(true, nil)`). Unknown levels or IDs are ignored.
+
+```swift
+vmView.focusParkingLocation(levelId: "B2", parkingLocationId: "PARKING-A-103")
 ```
 
 ### Set Parking Locations States
@@ -325,6 +357,26 @@ public struct LLH: Codable {
 public enum JupiterVMRegion: String {
     case KOREA = "KOREA"
     case SAUDI = "SAUDI"
+}
+```
+
+### ServerBranch
+
+```swift
+public enum ServerBranch {
+    case DEV, PROD
+}
+```
+
+### JupiterMockMode
+
+```swift
+public enum JupiterMockMode: String {
+    case NONE = "NONE"
+    case VEHICLE_INDOOR_OUTDOOR = "indoor_outdoor"
+    case VEHICLE_OUTDOOR_PARKING = "outdoor_parking"
+    case PEDESTRIAN_INDOOR_PARKING = "indoor_parking"
+    case PEDESTRIAN_PARKING_INDOOR = "parking_indoor"
 }
 ```
 

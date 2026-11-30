@@ -4,6 +4,7 @@ import TJLabsAuth
 import TJLabsCommon
 
 public class TJJupiterVMAuth {
+    
     public static let shared = TJJupiterVMAuth()
     
     var deviceModel: String = ""
@@ -30,10 +31,10 @@ public class TJJupiterVMAuth {
     private func makeClientMeta() -> ClientMeta {
         let clientSdks = [
             SdkMeta(name: "TJLabsAuth", version: "1.0.8"),
-            SdkMeta(name: "TJLabsCommon", version: "1.0.9"),
-            SdkMeta(name: "TJLabsResource", version: "0.1.19"),
-            SdkMeta(name: "TJLabsJupiter", version: "2.0.24"),
-            SdkMeta(name: "TJLabsJupiterVM", version: "2.0.22")
+            SdkMeta(name: "TJLabsCommon", version: "1.0.10"),
+            SdkMeta(name: "TJLabsResource", version: "0.1.20"),
+            SdkMeta(name: "TJLabsJupiter", version: "2.0.25"),
+            SdkMeta(name: "TJLabsJupiterVM", version: "2.0.23")
         ]
         
         let bundleIdentifier = Bundle.main.bundleIdentifier ?? ""

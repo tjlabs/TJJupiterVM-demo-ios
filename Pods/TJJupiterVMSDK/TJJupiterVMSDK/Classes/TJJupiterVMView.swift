@@ -26,12 +26,16 @@ public class TJJupiterVMView: UIView, JupiterVMDelegate {
         delegate?.didWebViewRemoved()
     }
     
-    public func isEnteringWardDeteced(info: TJLabsJupiterVM.EnteringInfo) {
-        delegate?.isEnteringWardDeteced(info: info.toWrap())
+    public func isEnteringWardDetected(info: TJLabsJupiterVM.EnteringInfo) {
+        delegate?.isEnteringWardDetected(info: info.toWrap())
     }
     
     public func isParkingLocationTapped(levelId: String, parkingLocationId: String) {
         delegate?.isParkingLocationTapped(levelId: levelId, parkingLocationId: parkingLocationId)
+    }
+    
+    public func isMyLocationTapped() {
+        delegate?.isMyLocationTapped()
     }
     
     private var vmView = JupiterVMView()
@@ -81,9 +85,11 @@ public class TJJupiterVMView: UIView, JupiterVMDelegate {
         self.vmView.setReplayMode(flag: flag, rfdFileName: rfdFileName, uvdFileName: uvdFileName, eventFileName: eventFileName)
     }
     
-    /// `sectorId` 섹터의 시뮬레이션 데이터로 목업을 설정한다. 해제(`.NONE`)는 섹터를 쓰지 않는다.
-    /// 로드되지 않은 섹터이거나 이미 다른 활성 섹터가 고정되어 있으면 `completion(false)`.
-    /// 목업 모드에서는 `sectorId` 를 생략한 `configureFrame`/`startService` 가 목업 섹터를 쓰고, 다른 섹터를 지정하면 실패한다.
+    /// `sectorId` 섹터의 시뮬레이션 데이터로 목업을 설정한다. `initialize` 이후에 호출한다.
+    /// `.NONE` 은 목업 해제이며 `sectorId` 를 확인하지 않는다.
+    /// 다음 경우 `completion(false)`: `initialize` 이전, 로드되지 않은 섹터,
+    /// `configureFrame`/`startService` 가 이미 다른 섹터를 고정함, Jupiter 목업 설정 실패.
+    /// 목업이 설정된 동안 `configureFrame`/`startService` 는 같은 `sectorId` 로 호출해야 하며, 다르면 `INVALID_SECTOR` 로 실패한다.
     public func setMockMode(mode: JupiterMockMode, sectorId: Int, completion: @escaping (Bool) -> Void) {
         self.vmView.setMockMode(mode: mode, sectorId: sectorId, completion: { isSuccess in
             completion(isSuccess)
@@ -110,12 +116,19 @@ public class TJJupiterVMView: UIView, JupiterVMDelegate {
         self.vmView.closeFrame()
     }
     
-    public func setSavedParkingLocations(parkingLocations: [String: [String]]) {
-        self.vmView.setSavedParkingLocations(parkingLocations)
+    /// 층별 사용자 주차 위치를 설정한다. configureFrame 이전 초기 설정용.
+    public func setSavedParkingLocations(parkingLocations: [String: [ParkingLocationInfo]]) {
+        self.vmView.setSavedParkingLocations(parkingLocations.toJupiterVM())
     }
     
-    public func updateSavedParkingLocations(parkingLocations: [String: [String]]) {
-        self.vmView.updateSavedParkingLocations(parkingLocations)
+    /// 층별 사용자 주차 위치를 갱신한다. configureFrame 이후 갱신용.
+    public func updateSavedParkingLocations(parkingLocations: [String: [ParkingLocationInfo]]) {
+        self.vmView.updateSavedParkingLocations(parkingLocations.toJupiterVM())
+    }
+    
+    /// 특정 주차면이 지도 중앙에 오도록 포커스한다. 지도(웹뷰)가 준비된 이후에 호출한다.
+    public func focusParkingLocation(levelId: String, parkingLocationId: String) {
+        self.vmView.focusParkingLocation(levelId: levelId, parkingLocationId: parkingLocationId)
     }
     
     public func setParkingLocationStates(parkingLocationStates: [String: [String: ParkingLocationState]]) {

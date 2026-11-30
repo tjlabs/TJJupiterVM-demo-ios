@@ -7,8 +7,9 @@ public protocol TJJupiterVMDelegate: AnyObject {
     func onJupiterResult(_ result: JupiterResult)
     func onWebViewSuccess(_ isSuccess: Bool, _ code: VMErrorCode?)
     func didWebViewRemoved()
-    func isEnteringWardDeteced(info: EnteringInfo)
+    func isEnteringWardDetected(info: EnteringInfo)
     func isParkingLocationTapped(levelId: String, parkingLocationId: String)
+    func isMyLocationTapped()
 }
 
 var tjBranch: ServerBranch = .PROD
@@ -96,6 +97,17 @@ public struct EnteringInfo: Codable {
     public let id: Int
     public let number: Int
     public let name: String
+}
+
+/// 사용자 주차 위치 저장 정보. id 는 주차면 ID, name 은 차량 번호(ex. 07도3687).
+public struct ParkingLocationInfo: Codable, Equatable {
+    public let id: String
+    public let name: String
+
+    public init(id: String, name: String) {
+        self.id = id
+        self.name = name
+    }
 }
 
 public enum ParkingLocationState: Int {

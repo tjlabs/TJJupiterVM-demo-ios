@@ -123,11 +123,17 @@ class MainViewController: UIViewController, TJJupiterVMDelegate, CLLocationManag
         isConfiguringFrame = false
         isFrameConfigured = false
         removeSelectVehicleView()
+        removeSavedParkingListView()
         refreshButtonAvailability()
     }
     
-    func isEnteringWardDeteced(info: TJJupiterVMSDK.EnteringInfo) {
+    func isEnteringWardDetected(info: TJJupiterVMSDK.EnteringInfo) {
         // TODO
+    }
+
+    func isMyLocationTapped() {
+        print("(MainViewController) isMyLocationTapped")
+        showSavedParkingListView()
     }
     
     func isParkingLocationTapped(levelId: String, parkingLocationId: String) {
@@ -136,6 +142,10 @@ class MainViewController: UIViewController, TJJupiterVMDelegate, CLLocationManag
     
     private let vmView = TJJupiterVMView()
     private var selectVehicleView: SelectVehicleView?
+    private var savedParkingListView: SavedParkingListView?
+    // 앱이 SDK 에 마지막으로 전달한 저장 주차 위치(층 ID -> 주차 정보). SDK 는 이 값을 돌려주지 않으므로 앱이 직접 보관한다.
+    // set/updateSavedParkingLocations 는 전체를 교체하므로 마지막으로 전달한 값과 같게 유지한다.
+    private var savedParkingLocations: [String: [ParkingLocationInfo]] = [:]
 
     private var isPanelExpanded = true
     private var frameTopExpandedConstraint: NSLayoutConstraint!
@@ -1174,8 +1184,14 @@ class MainViewController: UIViewController, TJJupiterVMDelegate, CLLocationManag
     
     func setSavedParkingLocations() {
         let levelId = "2"
-        let idList = ["2022"]
-        vmView.setSavedParkingLocations(parkingLocations: [levelId: idList])
+        // name 은 차량 번호. 데모용 고정 값.
+        let infoList = [
+            ParkingLocationInfo(id: "2022", name: "07도3687"),
+            ParkingLocationInfo(id: "2129", name: "1234ATH")
+        ]
+        print("(MainViewController) setSavedParkingLocations -> levelId: \(levelId), infoList: \(infoList)")
+        savedParkingLocations = [levelId: infoList]
+        vmView.setSavedParkingLocations(parkingLocations: savedParkingLocations)
     }
     
     func setParkingLocationStates() {
@@ -1196,7 +1212,11 @@ class MainViewController: UIViewController, TJJupiterVMDelegate, CLLocationManag
 
         selectVehicleView.onTapOK = { [weak self] in
             print("(MainViewController) SelectVehicleView OK tapped")
-            self?.vmView.updateSavedParkingLocations(parkingLocations: [levelId: [parkingLocationId]])
+            // 데모: 선택한 주차면에 차량 번호를 저장하고 그 주차면으로 지도를 포커스한다.
+            let saved = [levelId: [ParkingLocationInfo(id: parkingLocationId, name: "07도3687")]]
+            self?.savedParkingLocations = saved
+            self?.vmView.updateSavedParkingLocations(parkingLocations: saved)
+            self?.vmView.focusParkingLocation(levelId: levelId, parkingLocationId: parkingLocationId)
             self?.selectVehicleView?.removeFromSuperview()
             self?.selectVehicleView = nil
         }
@@ -1223,5 +1243,42 @@ class MainViewController: UIViewController, TJJupiterVMDelegate, CLLocationManag
             existingView.removeFromSuperview()
             selectVehicleView = nil
         }
+    }
+
+    // My Location 탭: 앱이 보유한 저장 주차 위치를 리스트로 보여 주고, 고른 주차면으로 지도를 포커스한다.
+    func showSavedParkingListView() {
+        removeSavedParkingListView()
+
+        let items = savedParkingLocations.keys.sorted().flatMap { levelId in
+            (savedParkingLocations[levelId] ?? []).map { SavedParkingListView.Item(levelId: levelId, info: $0) }
+        }
+        let listView = SavedParkingListView(items: items)
+        listView.translatesAutoresizingMaskIntoConstraints = false
+
+        listView.onSelect = { [weak self] item in
+            print("(MainViewController) SavedParkingListView selected -> levelId: \(item.levelId), parkingLocationId: \(item.info.id), name: \(item.info.name)")
+            self?.vmView.focusParkingLocation(levelId: item.levelId, parkingLocationId: item.info.id)
+            self?.savedParkingListView = nil
+        }
+
+        listView.onClose = { [weak self] in
+            print("(MainViewController) SavedParkingListView closed")
+            self?.savedParkingListView = nil
+        }
+
+        view.addSubview(listView)
+        NSLayoutConstraint.activate([
+            listView.topAnchor.constraint(equalTo: view.topAnchor),
+            listView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            listView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            listView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
+
+        self.savedParkingListView = listView
+    }
+
+    private func removeSavedParkingListView() {
+        savedParkingListView?.removeFromSuperview()
+        savedParkingListView = nil
     }
 }

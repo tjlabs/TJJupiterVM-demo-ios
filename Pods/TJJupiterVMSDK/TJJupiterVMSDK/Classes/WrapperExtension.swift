@@ -11,6 +11,18 @@ extension ParkingLocationState {
     }
 }
 
+extension ParkingLocationInfo {
+    func toJupiterVM() -> TJLabsJupiterVM.ParkingLocationInfo {
+        return TJLabsJupiterVM.ParkingLocationInfo(id: self.id, name: self.name)
+    }
+}
+
+extension Dictionary where Key == String, Value == [ParkingLocationInfo] {
+    func toJupiterVM() -> [String: [TJLabsJupiterVM.ParkingLocationInfo]] {
+        return self.mapValues { $0.map { $0.toJupiterVM() } }
+    }
+}
+
 // MARK: - To Wrap 필요
 extension TJLabsJupiter.InitErrorCode {
     func toWrap() -> InitErrorCode {
