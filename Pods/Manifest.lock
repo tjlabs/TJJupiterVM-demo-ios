@@ -2,15 +2,15 @@ PODS:
   - TJJupiterVMSDK (1.0.26)
 
 DEPENDENCIES:
-  - TJJupiterVMSDK (from `/Users/leo/SwiftProjects/TJJupiterVMSDK`)
+  - TJJupiterVMSDK (= 1.0.26)
 
-EXTERNAL SOURCES:
-  TJJupiterVMSDK:
-    :path: "/Users/leo/SwiftProjects/TJJupiterVMSDK"
+SPEC REPOS:
+  https://github.com/CocoaPods/Specs.git:
+    - TJJupiterVMSDK
 
 SPEC CHECKSUMS:
   TJJupiterVMSDK: fc05e8451d2d344869147378861970af49e41359
 
-PODFILE CHECKSUM: 254b17591c1fba808aae102f7ee8d2de2ec87f3d
+PODFILE CHECKSUM: e383428e54acd7fce8d4d1a167484044a7c8fcdc
 
 COCOAPODS: 1.16.2
